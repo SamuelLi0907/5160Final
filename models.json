@@ -1,0 +1,76 @@
+{
+  "email": [
+    {
+      "repo": "Perth0603/phishing-email-mobilebert",
+      "revision": "fe209c2e2a345c184b828d67c5e589344dbe8a58",
+      "negative": "LEGIT",
+      "positive": "PHISH",
+      "max_length": 256
+    },
+    {
+      "repo": "Project-Bastion/phishing-email-classifier",
+      "revision": "ebcdb86fe748841e7adf65e800acf36c8430ecb1",
+      "negative": "legitimate",
+      "positive": "phishing",
+      "max_length": 256
+    },
+    {
+      "repo": "Spate219/phishingemailAI",
+      "revision": "da506efd9ba94b78d2ea44a0c54cd9bfbfc9e361",
+      "negative": "safe",
+      "positive": "phishing",
+      "max_length": 256
+    },
+    {
+      "repo": "dravyaaa/phishing-email-detector",
+      "revision": "f48a0320f7a79ff329c22b8d253f01a50327b317",
+      "negative": "safe",
+      "positive": "phishing",
+      "max_length": 256
+    },
+    {
+      "repo": "malecada/en-phishing-email-mapped-longformer",
+      "revision": "d6e9c3bbdbf5fae0261bc10185c9c3f515fce4f0",
+      "negative": "spam/legit",
+      "positive": "malicious",
+      "max_length": 256
+    }
+  ],
+  "url": [
+    {
+      "repo": "CrabInHoney/urlbert-tiny-v2-phishing-classifier",
+      "revision": "f673c466caa8cabdf1d2611c61532bc8b44c6fb5",
+      "negative": "good",
+      "positive": "phish",
+      "max_length": 256
+    },
+    {
+      "repo": "Project-Bastion/url-phishing-classifier",
+      "revision": "bf505267838077edcfacf158518319f77fefe43a",
+      "negative": "legitimate",
+      "positive": "phishing",
+      "max_length": 256
+    },
+    {
+      "repo": "nhellyercreek/url-phishing-classifier",
+      "revision": "a333021289a64b9b263c3d7904c0e8b7fb9350a0",
+      "negative": "LABEL_0",
+      "positive": "LABEL_1",
+      "max_length": 256
+    },
+    {
+      "repo": "ealvaradob/bert-phishing-url",
+      "revision": "1a87f6979f682c1cf0fea476048072f0c5b7c2d0",
+      "negative": "benign",
+      "positive": "phishing",
+      "max_length": 256
+    },
+    {
+      "repo": "kmack/malicious-url-detection",
+      "revision": "258499831602e1aea6c1f00e8483b820dd14b391",
+      "negative": "BENIGN",
+      "positive": "MALWARE",
+      "max_length": 256
+    }
+  ]
+}
