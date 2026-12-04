@@ -57,6 +57,7 @@ def positive_scores(classifier, candidate: Candidate, texts: list[str], batch_si
     if not texts:
         return []
     max_length = min(candidate.max_length, classifier.tokenizer.model_max_length)
+    max_length = min(max_length, classifier.model.config.max_position_embeddings)
     predictions = classifier(
         texts, top_k=None, truncation=True, max_length=max_length, batch_size=batch_size
     )

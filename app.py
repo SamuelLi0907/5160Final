@@ -48,7 +48,8 @@ def main() -> None:
         st.warning("Enter an email or a URL.")
         return
 
-    email_candidate, url_candidate = candidates("email")[0], candidates("url")[0]
+    email_candidate = next(c for c in candidates("email") if c.repo == "Perth0603/phishing-email-mobilebert")
+    url_candidate = next(c for c in candidates("url") if c.repo == "kmack/malicious-url-detection")
     urls, clipped = extract_urls(text)
     if standalone.strip():
         urls = list(dict.fromkeys([standalone.strip(), *urls]))
