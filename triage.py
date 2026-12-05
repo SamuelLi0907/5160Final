@@ -12,7 +12,7 @@ MAX_EMAIL_CHARS = 24_000
 MAX_SUBJECT_CHARS = 1_000
 MAX_URL_CHARS = 2_048
 MAX_URLS = 20
-URL_PATTERN = re.compile(r"(?:https?://|www\.)[^\s<>\"']+", re.IGNORECASE)
+URL_PATTERN = re.compile(r"(?:https?://|www\.)[^\s<>\"'。，、；！？（）「」『』【】]+", re.IGNORECASE)
 
 
 @dataclass(frozen=True)

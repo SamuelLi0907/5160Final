@@ -1,3 +1,5 @@
+import json
+from pathlib import Path
 import streamlit as st
 
 from triage import (
@@ -8,12 +10,21 @@ from triage import (
     Candidate,
     as_url,
     assess,
-    candidates,
     defang,
     extract_urls,
     load_classifier,
     overall,
     positive_scores,
+)
+
+
+EMAIL_MODEL = Candidate(
+    "FoldedMoon/5160Final-email", "54f3392162f7fd23b43ff9f2a45b1e557e37e37b",
+    "legitimate", "phishing", 256,
+)
+URL_MODEL = Candidate(
+    "FoldedMoon/5160Final-url", "d344971f9d8af566ea1226acdf28a4c90c3facae",
+    "benign", "risky", 128,
 )
 
 
@@ -34,22 +45,25 @@ def check(candidate: Candidate, texts: list[str]) -> list[Assessment]:
 
 def main() -> None:
     st.set_page_config(page_title="Email and URL Triage")
-    st.title("Email and URL Phishing Triage")
-    st.caption("English email prototype. Enter synthetic or redacted content. Model scores require human review.")
+    root = Path(__file__).resolve().parent
+    languages = ["English", "简体中文"]
+    locale = st.selectbox("Language / 语言", languages)
+    column = languages.index(locale)
+    strings = {key: values[column] for key,values in json.loads((root/"ui_strings.json").read_text(encoding="utf-8")).items()}
+    st.title(strings["title"])
+    st.caption(strings["scope"])
     with st.form("triage"):
-        subject = st.text_input("Email subject", max_chars=MAX_SUBJECT_CHARS)
-        body = st.text_area("Email body", max_chars=MAX_EMAIL_CHARS)
-        standalone = st.text_input("URL to check separately", max_chars=MAX_URL_CHARS)
-        submitted = st.form_submit_button("Analyze", type="primary")
+        subject = st.text_input(strings["subject"], max_chars=MAX_SUBJECT_CHARS)
+        body = st.text_area(strings["body"], max_chars=MAX_EMAIL_CHARS)
+        standalone = st.text_input(strings["url"], max_chars=MAX_URL_CHARS)
+        submitted = st.form_submit_button(strings["submit"], type="primary")
     if not submitted:
         return
     text = "\n\n".join(part.strip() for part in (subject, body) if part.strip())
     if not (text or standalone.strip()):
-        st.warning("Enter an email or a URL.")
+        st.warning(strings["empty"])
         return
 
-    email_candidate = next(c for c in candidates("email") if c.repo == "Perth0603/phishing-email-mobilebert")
-    url_candidate = next(c for c in candidates("url") if c.repo == "kmack/malicious-url-detection")
     urls, clipped = extract_urls(text)
     if standalone.strip():
         urls = list(dict.fromkeys([standalone.strip(), *urls]))
@@ -60,35 +74,30 @@ def main() -> None:
         except ValueError:
             invalid.append(url)
 
-    with st.spinner("Checking email text and URL strings…"):
-        email = check(email_candidate, [text] if text else [])
-        url_results = check(url_candidate, valid)
+    with st.spinner(strings["busy"]):
+        email = check(EMAIL_MODEL, [text[:MAX_EMAIL_CHARS]] if text else [])
+        url_results = check(URL_MODEL, valid)
 
     risk = overall(email + url_results, incomplete=clipped or bool(invalid))
-    st.subheader(f"Overall risk: {risk}")
-    advice = {
-        "High": "Report the message to your security team before interacting with it.",
-        "Review": "Verify the sender and destination through a known contact channel.",
-        "Low": "No high-risk signal was found. Verify unexpected requests independently.",
-    }
-    st.write(advice[risk])
-    st.write(f"Email: {email[0].state if email else 'Not applicable'}")
+    st.subheader(f"{strings['overall']} · {strings[risk]}")
+    st.write(strings[risk.lower()+"_advice"])
+    st.write(f"{strings['email']} · {strings[email[0].state if email else 'na']}")
     if email and email[0].score is not None:
-        st.caption(f"Email risk score: {email[0].score:.3f}. Longer text may be truncated by the model.")
+        st.caption(f"{strings['score']} {email[0].score:.3f} · {strings['limits']}")
     if urls:
         rows = [
-            {"URL": defang(url), "Risk": result.state, "Score": result.score}
+            {"URL": defang(url), strings["risk"]: strings[result.state], strings["score"]: result.score}
             for url, result in zip(valid, url_results, strict=True)
         ]
-        rows.extend({"URL": defang(url), "Risk": "Unknown", "Score": None} for url in invalid)
+        rows.extend({"URL": defang(url), strings["risk"]: strings["Unknown"], strings["score"]: None} for url in invalid)
         st.dataframe(rows, hide_index=True, column_config={"URL": st.column_config.TextColumn()})
     else:
-        st.write("URL check: Not applicable")
+        st.write(f"URL · {strings['na']}")
     if clipped:
-        st.warning("Only the first 20 extracted links were checked.")
+        st.warning(strings["clipped"])
     if any(result.state == "Unknown" for result in email + url_results):
-        st.warning("At least one model could not complete its check.")
-    st.caption(f"Email model: {email_candidate.repo} · URL model: {url_candidate.repo}")
+        st.warning(strings["failed"])
+    st.caption(" · ".join(f"{model.repo}@{model.revision[:7]}" for model in (EMAIL_MODEL, URL_MODEL)))
 
 
 if __name__ == "__main__":

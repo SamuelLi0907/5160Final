@@ -1,0 +1,94 @@
+{
+  "title": [
+    "Email and URL phishing triage",
+    "钓鱼邮件与链接初筛"
+  ],
+  "scope": [
+    "General email phishing screening for English and Simplified Chinese. Use redacted examples.",
+    "适用于英语和简体中文邮件的通用钓鱼风险初筛。请使用已脱敏的样本。"
+  ],
+  "subject": [
+    "Email subject",
+    "邮件主题"
+  ],
+  "body": [
+    "Email body",
+    "邮件正文"
+  ],
+  "url": [
+    "URL to check separately",
+    "单独检查的网址"
+  ],
+  "submit": [
+    "Analyze",
+    "分析"
+  ],
+  "empty": [
+    "Enter an email or URL.",
+    "请输入邮件或网址。"
+  ],
+  "busy": [
+    "Checking the message and links…",
+    "正在检查邮件与链接…"
+  ],
+  "overall": [
+    "Overall risk",
+    "综合风险"
+  ],
+  "High": [
+    "High",
+    "高风险"
+  ],
+  "Low": [
+    "Low",
+    "低风险"
+  ],
+  "Review": [
+    "Review",
+    "需要复核"
+  ],
+  "Unknown": [
+    "Unknown",
+    "未知"
+  ],
+  "na": [
+    "Not applicable",
+    "不适用"
+  ],
+  "email": [
+    "Email",
+    "邮件"
+  ],
+  "score": [
+    "Score",
+    "评分"
+  ],
+  "risk": [
+    "Risk",
+    "风险"
+  ],
+  "high_advice": [
+    "Report to your security team before acting.",
+    "请先向安全团队报告。"
+  ],
+  "low_advice": [
+    "Verify unexpected requests independently.",
+    "请通过已知渠道核实意外请求。"
+  ],
+  "review_advice": [
+    "Check the sender and destination using a known channel.",
+    "请通过已知渠道核实发件人及链接目的地。"
+  ],
+  "clipped": [
+    "Only the first 20 extracted links were checked.",
+    "仅检查了提取到的前 20 个链接。"
+  ],
+  "failed": [
+    "A model could not complete its check.",
+    "部分模型检查失败。"
+  ],
+  "limits": [
+    "Email input is scored on its first 256 tokens.",
+    "按邮件前 256 个词元评分。"
+  ]
+}
