@@ -4,8 +4,8 @@
     "钓鱼邮件与链接初筛"
   ],
   "scope": [
-    "General email phishing screening for English and Simplified Chinese. Use redacted examples.",
-    "适用于英语和简体中文邮件的通用钓鱼风险初筛。请使用已脱敏的样本。"
+    "Course prototype for HSBC Hong Kong’s email triage workflow. Use redacted English or Simplified Chinese emails.",
+    "面向汇丰香港邮件初筛场景的课程原型。请输入已脱敏的英文或简体中文邮件。"
   ],
   "subject": [
     "Email subject",
@@ -68,8 +68,8 @@
     "风险"
   ],
   "high_advice": [
-    "Report to your security team before acting.",
-    "请先向安全团队报告。"
+    "Prioritize this alert for security review before acting on the message.",
+    "请将此告警列为优先复核，确认后再处理邮件中的请求。"
   ],
   "low_advice": [
     "Verify unexpected requests independently.",
@@ -88,7 +88,7 @@
     "部分模型检查失败。"
   ],
   "limits": [
-    "Email input is scored on its first 256 tokens.",
-    "按邮件前 256 个词元评分。"
+    "The mail model scores up to 256 tokens. Scores are model outputs.",
+    "邮件模型最多读取 256 个词元。评分为模型输出。"
   ]
 }

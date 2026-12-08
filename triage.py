@@ -35,14 +35,14 @@ def candidates(task: str) -> list[Candidate]:
     return [Candidate(**row) for row in json.loads(config.read_text(encoding="utf-8"))[task]]
 
 
-def load_classifier(candidate: Candidate, device: int):
+def load_classifier(candidate: Candidate, device: int, local_path: Path | None = None):
     os.environ.setdefault("HF_HOME", str(Path(__file__).parent.resolve() / "models" / "hf-cache"))
     from transformers import pipeline
 
     classifier = pipeline(
         "text-classification",
-        model=candidate.repo,
-        revision=candidate.revision,
+        model=str(local_path) if local_path else candidate.repo,
+        revision=None if local_path else candidate.revision,
         device=device,
         trust_remote_code=False,
         model_kwargs={"use_safetensors": True},
@@ -115,6 +115,13 @@ def overall(results: list[Assessment], incomplete: bool = False) -> str:
     if incomplete or "Unknown" in states or "Review" in states or not states:
         return "Review"
     return "Low"
+
+
+def combined_risk(email: Assessment | None, links: list[Assessment],
+                  incomplete: bool = False) -> str:
+    if email and email.state == "Review" and any(link.state == "Review" for link in links):
+        return "High"
+    return overall(([email] if email else []) + links, incomplete)
 
 
 def defang(url: str) -> str:
