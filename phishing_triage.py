@@ -1,4 +1,4 @@
-"""Run the two Hugging Face classifiers and combine their results."""
+"""Load the phishing classifiers and combine their assessments."""
 
 import json
 import math

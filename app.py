@@ -2,7 +2,7 @@ import json
 from pathlib import Path
 import streamlit as st
 
-from triage import (
+from phishing_triage import (
     MAX_EMAIL_CHARS,
     MAX_SUBJECT_CHARS,
     MAX_URL_CHARS,
